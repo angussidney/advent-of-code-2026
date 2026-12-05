@@ -1,0 +1,74 @@
+use phf::phf_map;
+use std::fs;
+use std::{env, process::exit, str::Lines};
+
+#[allow(dead_code)]
+mod common;
+
+mod day1a;
+mod day1b;
+mod day2a;
+
+static DAYS: phf::Map<&str, fn(Lines) -> usize> = phf_map! {
+    "day1a" => day1a::run,
+    "day1b" => day1b::run,
+    "day2a" => day2a::run,
+};
+
+fn run_all() {
+    let mut days = DAYS.entries().collect::<Vec<_>>();
+    days.sort();
+    for (day, func) in days {
+        let dayprefix = day.get(..day.len() - 1).unwrap();
+        for testcase_type in ["sample", "challenge"] {
+            let file_contents =
+                fs::read_to_string(format!("tests/{dayprefix}/{testcase_type}.txt"))
+                    .expect("Input files not present for chosen day!");
+            let test_data = file_contents.lines();
+
+            let result = func(test_data);
+            println!("{day} {testcase_type:>10}: {result}");
+        }
+    }
+}
+
+fn run_one(day_variant: &str, testcase_type: &str) {
+    if !DAYS.contains_key(&day_variant) {
+        println!("{day_variant} has no implementation currently.");
+        exit(1);
+    }
+
+    if !(testcase_type == "sample" || testcase_type == "challenge") {
+        println!("{testcase_type} is not a valid testcase type");
+        exit(1);
+    }
+
+    let day = day_variant.get(..day_variant.len() - 1).unwrap();
+    let file_contents = fs::read_to_string(format!("tests/{day}/{testcase_type}.txt"))
+        .expect("Input files not present for chosen day!");
+    let test_data = file_contents.lines();
+
+    if let Some(func) = DAYS.get(&day_variant) {
+        println!("Running {day_variant} with input file {testcase_type}.txt\n");
+
+        let result = func(test_data);
+        println!("{result}");
+    } else {
+        println!("{day_variant} has no implementation currently.");
+        exit(1);
+    }
+}
+
+fn main() {
+    let args: Vec<_> = env::args().collect();
+    if args.len() == 1 {
+        run_all();
+    } else if args.len() == 3 {
+        let day_variant = &args[1];
+        let testcase_type = &args[2];
+        run_one(day_variant, testcase_type);
+    } else {
+        println!("Usage: advent-of-code <day> <testcase_type>");
+        exit(1);
+    }
+}
