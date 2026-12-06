@@ -1,6 +1,6 @@
 use std::str::Lines;
 
-use crate::common::{Grid, GridCoord, GridOffset};
+use crate::common::{Grid, GridOffset};
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Square {
@@ -29,7 +29,6 @@ fn parse_input(input: Lines) -> Model {
 }
 
 fn calculate_result(model: Model) -> usize {
-    let mut trees2: Vec<Vec<GridCoord>> = Vec::new();
     let trees: Vec<_> = model
         .grid
         .iter_squares()
