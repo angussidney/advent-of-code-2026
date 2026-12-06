@@ -84,7 +84,7 @@ mod tests {
 
     #[test]
     fn sample() {
-        let data = include_str!("../tests/day4/sample.txt").lines();
+        let data = include_str!("../tests/day4a/sample.txt").lines();
         assert_eq!(run(data), 16);
     }
 
