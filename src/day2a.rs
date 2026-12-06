@@ -2,10 +2,10 @@ use std::str::Lines;
 
 #[derive(PartialEq, Eq, Clone, Copy)]
 enum Colour {
-    Red,    // 0
-    Orange, // 1
-    Yellow, // 2
-    Green,  // 3
+    Red,
+    Orange,
+    Yellow,
+    Green,
     Blue,
     Violet,
 }
@@ -79,7 +79,7 @@ mod tests {
 
     #[test]
     fn sample() {
-        let data = include_str!("../tests/day2/sample.txt").lines();
+        let data = include_str!("../tests/day2a/sample.txt").lines();
         assert_eq!(run(data), 16);
     }
 
