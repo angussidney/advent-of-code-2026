@@ -10,8 +10,8 @@ pub struct Range {
 
 #[derive(PartialEq, Eq, Clone, Copy, Hash, Debug)]
 pub struct GridCoord {
-    x: usize,
-    y: usize,
+    pub x: usize,
+    pub y: usize,
 }
 
 #[derive(PartialEq, Eq, Clone, Copy)]
@@ -178,11 +178,29 @@ impl<T: Copy + Clone> Grid<T> {
             iter_type: GridIterTypes::AllSquares,
         }
     }
+
+    pub fn iter_row(&self, row: usize) -> GridIter<'_, T> {
+        GridIter {
+            grid: self,
+            index: 0,
+            iter_type: GridIterTypes::Row(row),
+        }
+    }
+
+    pub fn iter_col(&self, col: usize) -> GridIter<'_, T> {
+        GridIter {
+            grid: self,
+            index: 0,
+            iter_type: GridIterTypes::Column(col),
+        }
+    }
 }
 
 #[derive(PartialEq, Eq, Clone, Copy)]
 enum GridIterTypes {
     AllSquares,
+    Row(usize),
+    Column(usize),
     DiagAdjSquares(GridCoord),
     CardinalAdjSquares(GridCoord),
 }
@@ -228,6 +246,28 @@ impl<T: Clone + Copy> Iterator for GridIter<'_, T> {
                 let coord = GridCoord {
                     x: curr_index % self.grid.width,
                     y: curr_index / self.grid.width,
+                };
+                return Some((coord, self.grid.get(coord).unwrap()));
+            }
+            GridIterTypes::Row(row) => {
+                if curr_index >= self.grid.width || row >= self.grid.height {
+                    return None;
+                }
+
+                let coord = GridCoord {
+                    x: curr_index,
+                    y: row,
+                };
+                return Some((coord, self.grid.get(coord).unwrap()));
+            }
+            GridIterTypes::Column(col) => {
+                if curr_index >= self.grid.width || col >= self.grid.width {
+                    return None;
+                }
+
+                let coord = GridCoord {
+                    x: col,
+                    y: curr_index,
                 };
                 return Some((coord, self.grid.get(coord).unwrap()));
             }
