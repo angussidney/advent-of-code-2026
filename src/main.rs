@@ -11,6 +11,7 @@ mod day2a;
 mod day2b;
 mod day3a;
 mod day3b;
+mod day4a;
 
 static DAYS: phf::Map<&str, fn(Lines) -> usize> = phf_map! {
     "day1a" => day1a::run,
@@ -19,6 +20,7 @@ static DAYS: phf::Map<&str, fn(Lines) -> usize> = phf_map! {
     "day2b" => day2b::run,
     "day3a" => day3a::run,
     "day3b" => day3b::run,
+    "day4a" => day4a::run,
 };
 
 fn run_all() {

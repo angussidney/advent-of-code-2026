@@ -40,6 +40,7 @@ fn calculate_result(model: Model) -> usize {
         }
         trees.last_mut().unwrap().push(coord);
     }
+    // have a look into chunk_by
 
     let mut squares = 0;
     for row in trees.iter() {
